@@ -10,6 +10,8 @@ CLI that runs pytest, finds failing tests, asks Claude for a fix, applies it to 
 - Never modify the real repo: work in a temp copy
 - Max 3 attempts; feed the latest failure back in on each retry
 - Log results to JSON
+- Count both <failure> and <error> testcases as failing
+- If pytest produces no XML, raise an error (never treat a broken run as passing)
 
 ## Rules for Claude
 - Build ONE file at a time; wait for me before moving on
