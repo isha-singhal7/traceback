@@ -22,7 +22,8 @@ CLI that runs pytest, finds failing tests, asks Claude for a fix, applies it to 
     -  Students can check their own fix anytime; checks on the original run read-only (no cache files)
     - The tutor only sees the hints shown so far, so it can't skip ahead
     - Traceback never commits, pushes, or modifies the user's files
-
+- Benchmark counts a fix only if tests pass AND the correct file was changed (caught the model hard-coding around a bug it couldn't see)
+- Context follows imports 2 levels deep
 ## Rules for Claude
 - Build ONE file at a time; wait for me before moving on
 - Keep code simple and readable; explain any non-obvious line
