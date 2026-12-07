@@ -5,10 +5,10 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 3.059246749995509,
+    "seconds": 2.6263273329968797,
     "input_tokens": 1119,
-    "output_tokens": 166,
-    "root_cause": "full_name looked up the key \"last_name\", but user dicts store the last name under the key \"last\" (matching \"first\"), so it raised a KeyError.",
+    "output_tokens": 159,
+    "root_cause": "full_name looked up the key \"last_name\", but user dicts store the last name under the key \"last\", so it raised a KeyError.",
     "file": "users.py"
   },
   {
@@ -17,10 +17,10 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 3.0204425409901887,
+    "seconds": 3.0431673340062844,
     "input_tokens": 1010,
-    "output_tokens": 172,
-    "root_cause": "average() divides by len(nums) without handling an empty list, which raises ZeroDivisionError. It should return 0 for empty input.",
+    "output_tokens": 178,
+    "root_cause": "average() divided by len(nums) without handling an empty list, which raises ZeroDivisionError. It now returns 0 for empty input.",
     "file": "average.py"
   },
   {
@@ -29,23 +29,23 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 3.425556082991534,
+    "seconds": 3.1193482499948004,
     "input_tokens": 951,
-    "output_tokens": 170,
-    "root_cause": "The loop uses range(n - 1), which is off by one and sums only the first n-1 items instead of the first n.",
+    "output_tokens": 171,
+    "root_cause": "The loop used range(n - 1), an off-by-one error that summed only the first n-1 items instead of the first n.",
     "file": "stats.py"
   },
   {
     "name": "two_level_import",
-    "fixed": false,
+    "fixed": true,
     "tests_pass": true,
-    "correct_file": false,
+    "correct_file": true,
     "attempts": 1,
-    "seconds": 6.793013457994675,
-    "input_tokens": 919,
-    "output_tokens": 586,
-    "root_cause": "boiling_point_f() returns 203.0 because celsius_to_fahrenheit in b.py gives a wrong conversion. The correct result for 100\u00b0C is 212. I wasn't shown b.py, so I couldn't fix it there. As a workaround, a.py now computes the Fahrenheit value directly with F = C * 9/5 + 32. The real bug is still in b.py and needs checking.",
-    "file": "a.py"
+    "seconds": 2.7831978750036797,
+    "input_tokens": 961,
+    "output_tokens": 172,
+    "root_cause": "celsius_to_fahrenheit adds 23 instead of 32 as the offset, so 100\u00b0C gives 203 instead of 212.",
+    "file": "b.py"
   },
   {
     "name": "wrong_type",
@@ -53,10 +53,10 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 2.6253394999948796,
+    "seconds": 2.6860914999997476,
     "input_tokens": 899,
-    "output_tokens": 160,
-    "root_cause": "split_bill used floor division (//), which truncates the result to an integer (2) instead of returning the exact share (2.5). It should use true division (/).",
+    "output_tokens": 167,
+    "root_cause": "split_bill used floor division (//), which truncates the result to a whole number, so 10 split among 4 gave 2 instead of 2.5. It should use true division (/).",
     "file": "bill.py"
   }
 ]
