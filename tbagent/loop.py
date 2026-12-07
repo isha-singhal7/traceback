@@ -19,7 +19,8 @@ def fix_repo(folder, max_attempts=3):
     start = time.monotonic()
     result = {"fixed": False, "attempts": 0, "root_cause": None, "file": None,
               "original_code": None, "new_code": None, "copy_path": None,
-              "seconds": 0.0, "input_tokens": 0, "output_tokens": 0}
+              "seconds": 0.0, "input_tokens": 0, "output_tokens": 0,
+              "failure": None, "files": None}  # original failure + context, for learn mode
 
     # Even the first test run happens on the copy: pytest writes caches into the folder it runs in.
     copy_path = make_copy(folder)
@@ -35,6 +36,8 @@ def fix_repo(folder, max_attempts=3):
         result["attempts"] = attempt
         failure = failures[0]
         files = get_context(failure, copy_path)
+        if attempt == 1:  # the copy is still untouched here, so these are the true originals
+            result.update(failure=failure, files=files)
         try:
             fix = ask_for_fix(failure, files, previous or None)
         except RuntimeError as err:  # refusal, max_tokens, or submit_fix not called

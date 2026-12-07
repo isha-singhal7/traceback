@@ -18,6 +18,10 @@ CLI that runs pytest, finds failing tests, asks Claude for a fix, applies it to 
 - Undo a failed fix before retrying, so each attempt starts from the real code
 - Max 3 attempts; feed each failed attempt's root cause + new error back into the next prompt
 - LLM errors (refusal, max_tokens, no tool call) count as failed attempts, not crashes
+- Learn mode: hints only after a verified fix; techniques chosen by the LLM from a fixed list written by me
+    -  Students can check their own fix anytime; checks on the original run read-only (no cache files)
+    - The tutor only sees the hints shown so far, so it can't skip ahead
+    - Traceback never commits, pushes, or modifies the user's files
 
 ## Rules for Claude
 - Build ONE file at a time; wait for me before moving on
