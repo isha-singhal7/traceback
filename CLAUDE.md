@@ -4,15 +4,27 @@ CLI that runs pytest, finds failing tests, asks Claude for a fix, applies it to 
 ## Design decisions
 - Python CLI, code lives in tbagent/ (not "traceback": that name shadows the stdlib)
 - Read test results with pytest --junitxml (structured), not by parsing printed text
-- Send only the files named in the stack trace, not the whole repo
-- LLM returns JSON {root_cause, file, new_code} via structured output; replace the whole file, not diffs
-- Validate the LLM output: reject files that don't exist in the repo
-- Never modify the real repo: work in a temp copy
-- Max 3 attempts; feed the latest failure back in on each retry
-- Log results to JSON
 - Count both <failure> and <error> testcases as failing
 - If pytest produces no XML, raise an error (never treat a broken run as passing)
+- Send only relevant files: the ones named in the stack trace, plus local modules they import (traces miss "wrong answer" bugs, where the assert fails in the test file)
+- Read imports with a regex, not ast: the files may have syntax errors (that may be the bug)
+- LLM returns {root_cause, file, new_code} via a strict tool schema; the code verifies the tool was called.
+  Forced tool_choice isn't supported by the model, so this is the fallback.
+- Replace the whole file instead of applying LLM-written diffs (diffs often fail to apply)
+- System prompt guards against cheating: never edit tests, no special-casing test inputs,
+  smallest change, no new imports
+- Validate every fix: the file must be one we sent, not a test file, and inside the copy
+- Never modify the real repo: copy first, even for the first test run (pytest writes cache files)
+- Undo a failed fix before retrying, so each attempt starts from the real code
+- Max 3 attempts; feed each failed attempt's root cause + new error back into the next prompt
+- LLM errors (refusal, max_tokens, no tool call) count as failed attempts, not crashes
 
 ## Rules for Claude
 - Build ONE file at a time; wait for me before moving on
 - Keep code simple and readable; explain any non-obvious line
+
+## Known limitations / next steps
+- Temp copies are never cleaned up
+- Tokens from attempts that error out aren't counted, so totals can be slightly low
+- Import detection is regex-based and approximate
+- Only fixes one file per attempt
