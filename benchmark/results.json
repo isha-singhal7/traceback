@@ -5,10 +5,10 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 2.6263273329968797,
+    "seconds": 3.1615655409987085,
     "input_tokens": 1119,
     "output_tokens": 159,
-    "root_cause": "full_name looked up the key \"last_name\", but user dicts store the last name under the key \"last\", so it raised a KeyError.",
+    "root_cause": "full_name looked up the key \"last_name\", but user dicts store the last name under the key \"last\", so a KeyError was raised.",
     "file": "users.py"
   },
   {
@@ -17,11 +17,23 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 3.0431673340062844,
+    "seconds": 3.0575892089982517,
     "input_tokens": 1010,
-    "output_tokens": 178,
+    "output_tokens": 173,
     "root_cause": "average() divided by len(nums) without handling an empty list, which raises ZeroDivisionError. It now returns 0 for empty input.",
     "file": "average.py"
+  },
+  {
+    "name": "infinite_loop",
+    "fixed": true,
+    "tests_pass": true,
+    "correct_file": true,
+    "attempts": 1,
+    "seconds": 33.17261233300087,
+    "input_tokens": 963,
+    "output_tokens": 197,
+    "root_cause": "The while loop in find_index never incremented the index i, so when the first element didn't match the target the loop ran forever. Adding i += 1 after the check fixes it.",
+    "file": "search.py"
   },
   {
     "name": "off_by_one",
@@ -29,7 +41,7 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 3.1193482499948004,
+    "seconds": 3.096234957993147,
     "input_tokens": 951,
     "output_tokens": 171,
     "root_cause": "The loop used range(n - 1), an off-by-one error that summed only the first n-1 items instead of the first n.",
@@ -41,10 +53,10 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 2.7831978750036797,
+    "seconds": 2.6841682499944,
     "input_tokens": 961,
-    "output_tokens": 172,
-    "root_cause": "celsius_to_fahrenheit adds 23 instead of 32 as the offset, so 100\u00b0C gives 203 instead of 212.",
+    "output_tokens": 179,
+    "root_cause": "celsius_to_fahrenheit adds 23 instead of 32 as the Fahrenheit offset, so 100\u00b0C gives 203 instead of 212.",
     "file": "b.py"
   },
   {
@@ -53,10 +65,10 @@
     "tests_pass": true,
     "correct_file": true,
     "attempts": 1,
-    "seconds": 2.6860914999997476,
+    "seconds": 2.7048775410075905,
     "input_tokens": 899,
     "output_tokens": 167,
-    "root_cause": "split_bill used floor division (//), which truncates the result to a whole number, so 10 split among 4 gave 2 instead of 2.5. It should use true division (/).",
+    "root_cause": "split_bill used floor division (//), which truncates the result to an integer, so 10 split between 4 people gave 2 rather than 2.5. It should use true division (/).",
     "file": "bill.py"
   }
 ]

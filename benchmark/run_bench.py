@@ -17,6 +17,7 @@ FIELDS = ["attempts", "seconds", "input_tokens", "output_tokens", "root_cause", 
 EXPECTED_FILES = {
     "crash_keyerror": "users.py",
     "edge_case_empty": "average.py",
+    "infinite_loop": "search.py",
     "off_by_one": "stats.py",
     "two_level_import": "b.py",
     "wrong_type": "bill.py",
