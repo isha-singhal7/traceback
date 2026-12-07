@@ -61,6 +61,11 @@ Session summary
   Your fix passed: yes
   Traceback did not modify your files.
 ```
+**References**
+- McCauley et al. (2008). *Debugging: A review of the literature from an education perspective.* Computer Science Education 18(2).
+- Murphy et al. (2008). *Debugging: the good, the bad, and the quirky – a qualitative analysis of novices' strategies.* SIGCSE.
+- LaToza, Arab, Loksa & Ko (2020). *Explicit programming strategies.* Empirical Software Engineering 25.
+- *Context-Specific Instruction: A Longitudinal Study on Debugging Skill Acquisition and Retention for Novice Programmers* (arXiv:2509.22420).
 
 ## How it works
 
